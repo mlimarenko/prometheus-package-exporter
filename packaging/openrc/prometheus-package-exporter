@@ -1,0 +1,20 @@
+#!/sbin/openrc-run
+
+name="prometheus-package-exporter"
+description="Prometheus package exporter"
+command="/usr/bin/prometheus-package-exporter"
+command_args="${ARGS:---listen-address=:9120}"
+command_user="prometheus-package-exporter:prometheus-package-exporter"
+supervisor="supervise-daemon"
+respawn_delay=2
+
+depend() {
+    need net
+}
+
+start_pre() {
+    if [ -f /etc/conf.d/prometheus-package-exporter ]; then
+        . /etc/conf.d/prometheus-package-exporter
+        command_args="${ARGS:---listen-address=:9120}"
+    fi
+}

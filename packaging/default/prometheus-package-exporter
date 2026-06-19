@@ -1,0 +1,9 @@
+# Extra command-line flags for prometheus-package-exporter.
+#
+# The exporter is read-only by default and does not refresh package-manager
+# metadata unless --refresh-interval is set.
+#
+# Examples:
+# ARGS="--listen-address=:9120 --per-package-updates"
+# ARGS="--listen-address=:9120 --refresh-interval=4h"
+ARGS="--listen-address=:9120"
