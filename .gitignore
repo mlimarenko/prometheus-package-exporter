@@ -1,0 +1,8 @@
+/build/
+/dist/
+/coverage.out
+*.apk
+*.deb
+*.rpm
+*.pkg.tar.*
+*.tar.gz

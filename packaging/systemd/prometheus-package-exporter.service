@@ -1,0 +1,30 @@
+[Unit]
+Description=Prometheus package exporter
+Documentation=https://github.com/mlimarenko/prometheus-package-exporter
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/default/prometheus-package-exporter
+EnvironmentFile=-/etc/sysconfig/prometheus-package-exporter
+ExecStart=/usr/bin/prometheus-package-exporter $ARGS
+User=prometheus-package-exporter
+Group=prometheus-package-exporter
+CacheDirectory=prometheus-package-exporter
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectSystem=full
+ReadWritePaths=/var/cache/prometheus-package-exporter
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+Restart=on-failure
+RestartSec=2s
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=prometheus-package-exporter
+
+[Install]
+WantedBy=multi-user.target

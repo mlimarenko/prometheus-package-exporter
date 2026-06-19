@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a bug in prometheus-package-exporter
+title: "Bug: "
+labels: [bug]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What happened?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `prometheus-package-exporter --version`.
+  - type: dropdown
+    id: manager
+    attributes:
+      label: Package manager
+      options:
+        - apt
+        - apk
+        - pacman
+        - dnf
+        - yum
+        - rpm
+        - other
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and metrics
+      description: Include relevant logs and metric samples. Do not include secrets.
+      render: text

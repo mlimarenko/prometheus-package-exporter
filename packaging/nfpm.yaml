@@ -1,0 +1,81 @@
+name: prometheus-package-exporter
+arch: ${PACKAGE_ARCH}
+platform: linux
+version: ${PACKAGE_VERSION}
+release: ${PACKAGE_RELEASE}
+section: monitoring
+priority: optional
+maintainer: Mikhail Limarenko <m.limarencko@yandex.ru>
+description: Prometheus exporter for package inventory and update status.
+vendor: prometheus-package-exporter
+homepage: https://github.com/mlimarenko/prometheus-package-exporter
+license: Apache-2.0
+contents:
+  - src: ./dist/bin/prometheus-package-exporter
+    dst: /usr/bin/prometheus-package-exporter
+    file_info:
+      mode: 0755
+  - src: ./packaging/systemd/prometheus-package-exporter.service
+    dst: /lib/systemd/system/prometheus-package-exporter.service
+    packager: deb
+    file_info:
+      mode: 0644
+  - src: ./packaging/systemd/prometheus-package-exporter.service
+    dst: /usr/lib/systemd/system/prometheus-package-exporter.service
+    packager: rpm
+    file_info:
+      mode: 0644
+  - src: ./packaging/systemd/prometheus-package-exporter.service
+    dst: /usr/lib/systemd/system/prometheus-package-exporter.service
+    packager: archlinux
+    file_info:
+      mode: 0644
+  - src: ./packaging/openrc/prometheus-package-exporter
+    dst: /etc/init.d/prometheus-package-exporter
+    packager: apk
+    file_info:
+      mode: 0755
+  - src: ./packaging/default/prometheus-package-exporter
+    dst: /etc/default/prometheus-package-exporter
+    type: config|noreplace
+    packager: deb
+    file_info:
+      mode: 0644
+  - src: ./packaging/default/prometheus-package-exporter
+    dst: /etc/sysconfig/prometheus-package-exporter
+    type: config|noreplace
+    packager: rpm
+    file_info:
+      mode: 0644
+  - src: ./packaging/default/prometheus-package-exporter
+    dst: /etc/sysconfig/prometheus-package-exporter
+    type: config|noreplace
+    packager: archlinux
+    file_info:
+      mode: 0644
+  - src: ./packaging/default/prometheus-package-exporter
+    dst: /etc/conf.d/prometheus-package-exporter
+    type: config|noreplace
+    packager: apk
+    file_info:
+      mode: 0644
+  - src: ./README.md
+    dst: /usr/share/doc/prometheus-package-exporter/README.md
+    file_info:
+      mode: 0644
+  - src: ./LICENSE
+    dst: /usr/share/doc/prometheus-package-exporter/LICENSE
+    file_info:
+      mode: 0644
+scripts:
+  preinstall: ./packaging/scripts/preinstall.sh
+  postinstall: ./packaging/scripts/postinstall.sh
+  preremove: ./packaging/scripts/preremove.sh
+  postremove: ./packaging/scripts/postremove.sh
+deb:
+  fields:
+    Bugs: https://github.com/mlimarenko/prometheus-package-exporter/issues
+rpm:
+  group: Applications/System
+archlinux:
+  packager: Mikhail Limarenko <m.limarencko@yandex.ru>
